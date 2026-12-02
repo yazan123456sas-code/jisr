@@ -125,6 +125,14 @@ select.in2 option{background:#0b1020}
 .ready{text-align:center;padding:12px;border-radius:14px;font-weight:700;background:linear-gradient(90deg,#14866b,#1fb894);color:#e6fff7;margin-top:6px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px;font-size:14px}
 .reset{margin-top:14px}
+.view.same>*{animation:none}
+.rate{text-align:center}
+.rq{font-size:12px;color:var(--mute);margin-top:10px}
+.rs{display:flex;justify-content:center;gap:4px;margin:2px 0 4px}
+.st{background:none;border:0;font-size:30px;line-height:1.1;color:rgba(255,255,255,.18);cursor:pointer;transition:transform .2s,color .2s;padding:0 2px}
+.st.on{color:var(--gold);transform:scale(1.1)}
+.rate.done{color:var(--teal);font-weight:700;padding:16px}
+
 
 
 .view{padding-bottom:20px}
@@ -175,7 +183,7 @@ const TASKS=[
  {t:'أتمتة تقرير أسبوعي',c:'شركة مدار',d:5,l:'متوسط',ic:'⚙️',desc:'كتابة سكربت بايثون يجمع بيانات أسبوعية ويرسل تقريرا تلقائيا.',sk:['Python','Git'],st:['فهم مصادر البيانات','كتابة السكربت','اختبار وتسليم']}
 ];
 const MAJORS=['علوم الحاسب','نظم المعلومات','هندسة البرمجيات','الأمن السيبراني','الذكاء الاصطناعي','إدارة الأعمال','التصميم'];
-let S;function fresh(){S={v:'register',name:'',major:MAJORS[0],cvName:'',score:0,cur:null,sel:null,checks:[],file:'',certs:[],skills:['Python','SQL','العمل الجماعي'],stars:0}}fresh();
+let S;function fresh(){S={v:'register',name:'',major:MAJORS[0],cvName:'',score:0,cur:null,sel:null,checks:[],file:'',certs:[],skills:['Python','SQL','العمل الجماعي'],stars:0,t0:0,tA:0,tC:0,q:{c:0,e:0},sent:0}}fresh();
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const head=(t,s)=>'<div class="ah"><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div><img src="data:image/png;base64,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" alt=""></div>';
 function toast(m){const d=document.createElement('div');d.className='toast2';d.textContent=m;view.parentElement.appendChild(d);setTimeout(()=>d.remove(),2500)}
@@ -210,7 +218,7 @@ function render(){
     (S.file?'':'<button class="ab ghost" data-act="demoFile">استخدم ملفا تجريبيا</button>')+
     '<button class="ab teal" data-act="deliver"'+(n===3&&S.file?'':' disabled style="opacity:.45"')+'>تسليم المهمة للشركة</button>'}}
   else if(v==='review'){const t=TASKS[S.cur];h=head('تقييم الشركة',t.c)+'<div class="cd" style="text-align:center"><div style="font-size:36px">🏢</div><b>'+t.c+' تراجع عملك</b><div class="stars" id="stars">'+[0,1,2,3,4].map(i=>'<span>★</span>').join('')+'</div><small id="revTxt">جاري المراجعة...</small></div><div id="revBtn"></div>'}
-  else if(v==='cert'){const c=S.certs[S.certs.length-1];h=head('🎉 مبروك','حصلت على شهادة موثقة')+certHTML(c)+'<button class="ab" data-act="tab" data-t="profile">شوف ملفي المهني ←</button>'}
+  else if(v==='cert'){const c=S.certs[S.certs.length-1];h=head('🎉 مبروك','حصلت على شهادة موثقة')+certHTML(c)+rateHTML()+'<button class="ab" data-act="tab" data-t="profile">شوف ملفي المهني ←</button>'}
   else if(v==='certs'){h=head('شهاداتي',S.certs.length+' شهادة موثقة')+(S.certs.length?S.certs.slice().reverse().map(certHTML).join('<div style="height:10px"></div>'):'<div class="empty">ما عندك شهادات بعد.<br>أنجز أول مهمة وتحصل على شهادتك.</div><button class="ab" data-act="toTasks">ابدأ مهمة</button>')}
   else if(v==='profile'){const n=S.certs.length;const verified=[...new Set(S.certs.flatMap(c=>TASKS[c.ti].sk))];
     h=head('ملفي المهني','')+'<div style="text-align:center"><div class="av">'+esc(S.name.trim().charAt(0)||'خ')+'</div><b style="font-size:17px">'+esc(S.name)+'</b><br><small style="color:var(--mute)">خريج '+esc(S.major)+'</small></div>'+
@@ -218,31 +226,40 @@ function render(){
     '<div class="cd"><small>مهارات موثقة</small><br>'+(verified.length?verified.map(s=>'<span class="ch y">✓ '+esc(s)+'</span>').join(''):'<small>تظهر هنا بعد أول شهادة</small>')+'</div>'+
     (n?'<div class="ready">✓ جاهز للمقابلة</div>':'<div class="cd" style="text-align:center;color:var(--mute)">أنجز مهمة واحدة لتصبح جاهزا للمقابلة</div>')+
     '<button class="ab" data-act="toTasks">ابدأ مهمة جديدة</button><button class="ab ghost reset" data-act="reset">↺ أعد التجربة من البداية</button>'}
-  view.innerHTML=h;view.scrollTop=0;
+  const same=view.dataset.v===v,keep=same?view.scrollTop:0;view.classList.toggle('same',same);view.dataset.v=v;
+  view.innerHTML=h;view.scrollTop=keep;
   const locked=['register','upload','scan'].includes(v);
   [...tabs.children].forEach(b=>{b.disabled=locked;const map={tasks:['tasks','detail','analysis'],current:['current','review'],certs:['certs','cert'],profile:['profile']};b.classList.toggle('on',(map[b.dataset.tab]||[]).includes(v))});
   gstep();
   if(v==='analysis')animRing();
   if(v==='scan')runScan();
   if(v==='review')runReview();
-  if(v==='cert')confetti();
+  if(v==='cert'&&!same)confetti();
 }
+const TOPIC='jisr-g5-live-7kq2m9xw';
+function rateHTML(){if(S.sent===1)return '<div class="cd rate done">✓ شكرا! تقييمك ظهر الحين على شاشة العرض</div>';if(S.sent===3)return '<div class="cd rate">جاري الإرسال...</div>';
+  const row=(q,l)=>'<div class="rq">'+l+'</div><div class="rs">'+[1,2,3,4,5].map(i=>'<button class="st'+(S.q[q]>=i?' on':'')+'" data-act="rate" data-q="'+q+'" data-v="'+i+'" aria-label="'+i+' من 5">★</button>').join('')+'</div>';
+  const ok=S.q.c&&S.q.e;return '<div class="cd rate"><b>⭐ ساعدنا نختبر جسر</b><br><small>تقييمك يظهر مباشرة على شاشة العرض</small>'+row('c','وضوح فكرة جسر')+row('e','سهولة التقديم على المهمة')+(S.sent===2?'<small style="color:#ffb4a2">تعذر الإرسال. تأكد من الإنترنت وحاول مرة ثانية</small>':'')+'<button class="ab" data-act="sendRate"'+(ok?'':' disabled style="opacity:.45"')+'>إرسال تقييمي</button></div>'}
+function sendRate(){if(!(S.q.c&&S.q.e))return;S.sent=3;render();const c=S.certs[S.certs.length-1];
+  fetch('https://ntfy.sh/'+TOPIC,{method:'POST',keepalive:true,body:JSON.stringify({id:Math.random().toString(36).slice(2,10),ta:S.tA,tc:S.tC,c:S.q.c,e:S.q.e,k:c?c.ti:-1})}).then(r=>{S.sent=r.ok?1:2;render()}).catch(()=>{S.sent=2;render()})}
 function certHTML(c){const t=TASKS[c.ti];return '<div class="cert"><div class="t">شهادة خبرة عملية موثقة</div><h4>منصة جسر</h4>تشهد '+t.c+' بأن<div class="nm">'+esc(c.name)+'</div>أنجز مهمة <b>'+t.t+'</b><br>بمدة '+t.d+' أيام وتقييم '+c.stars+' من 5<br><small>'+c.date+'</small><div class="seal">ختم<br>'+t.c.replace('شركة ','')+'</div><div class="code">'+c.code+'</div></div>'}
 function runScan(){const msgs=['يقرأ المهارات...','يقارن مع متطلبات السوق...','يحدد ما ينقصك...'];let i=0;const iv=setInterval(()=>{i++;const el=document.getElementById('scanTxt');if(el&&i<3)el.textContent=msgs[i];if(i>=3){clearInterval(iv);S.score=72;S.v='analysis';render()}},800)}
 function runReview(){let i=0;const st=[...view.querySelectorAll('#stars span')];setTimeout(function nx(){if(S.v!=='review')return;if(i<5){st[i].classList.add('on');i++;setTimeout(nx,350)}else{S.stars=5;document.getElementById('revTxt').textContent='عمل منظم وتسليم قبل الموعد. تقييم ممتاز';document.getElementById('revBtn').innerHTML='<button class="ab" data-act="getCert">استلم شهادتك 🏅</button>'}},900)}
 function code(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='JSR-';for(let i=0;i<8;i++){s+=a[Math.random()*a.length|0];if(i===3)s+='-'}return s}
 view.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
-  if(a==='reg'){const n=document.getElementById('fName').value.trim();S.major=document.getElementById('fMajor').value;if(n.length<2){toast('اكتب اسمك أولا');document.getElementById('fName').focus();return}S.name=n;S.v='upload'}
+  if(a==='reg'){const n=document.getElementById('fName').value.trim();S.major=document.getElementById('fMajor').value;if(n.length<2){toast('اكتب اسمك أولا');document.getElementById('fName').focus();return}S.name=n;if(!S.t0)S.t0=Date.now();S.v='upload'}
   else if(a==='demoCV'){S.cvName='CV_'+(S.name.split(' ')[0]||'Graduate')+'.pdf';S.v='scan'}
   else if(a==='toTasks'){S.v='tasks'}
   else if(a==='open'){S.sel=+b.dataset.i;S.v='detail'}
-  else if(a==='apply'){S.cur=S.sel;S.checks=[0,0,0];S.file='';S.v='current';setTimeout(()=>toast('✓ تم قبولك في المهمة'),50)}
+  else if(a==='apply'){if(!S.tA&&S.t0)S.tA=Math.round((Date.now()-S.t0)/1000);S.cur=S.sel;S.checks=[0,0,0];S.file='';S.v='current';setTimeout(()=>toast('✓ تم قبولك في المهمة'),50)}
   else if(a==='chk'){const i=+b.dataset.i;S.checks[i]=S.checks[i]?0:1}
   else if(a==='demoFile'){S.file='Delivery_'+(S.cur+1)+'.zip'}
   else if(a==='deliver'){S.v='review';setTimeout(()=>toast('✓ تم التسليم للشركة'),50)}
-  else if(a==='getCert'){const d=new Date();S.certs.push({ti:S.cur,name:S.name,stars:S.stars,code:code(),date:d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})});TASKS[S.cur].sk.forEach(s=>{if(!S.skills.includes(s))S.skills.push(s)});S.score=Math.min(96,S.score+(S.certs.length===1?18:3));S.cur=null;S.v='cert'}
+  else if(a==='getCert'){if(!S.tC&&S.t0)S.tC=Math.round((Date.now()-S.t0)/1000);const d=new Date();S.certs.push({ti:S.cur,name:S.name,stars:S.stars,code:code(),date:d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})});TASKS[S.cur].sk.forEach(s=>{if(!S.skills.includes(s))S.skills.push(s)});S.score=Math.min(96,S.score+(S.certs.length===1?18:3));S.cur=null;S.v='cert'}
   else if(a==='tab'){S.v=b.dataset.t}
   else if(a==='reset'){fresh()}
+  else if(a==='rate'){S.q[b.dataset.q]=+b.dataset.v}
+  else if(a==='sendRate'){sendRate()}
   else return;
   render();
 });
